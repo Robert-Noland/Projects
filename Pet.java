@@ -1,9 +1,21 @@
+package Pet;
+
 public class Pet {
-    // Private data that stores the pet's name.
+    // Private variables for the pet's information.
     private String name;
-    // Default constructor sets the starting name.
+    private String type;
+    private int age;
+    // Default constructor.
     public Pet() {
         setName("Pet Name");
+        setType("Animal");
+        setAge(1);
+    }
+    // Custom constructor.
+    public Pet(String newName, String newType, int newAge) {
+        setName(newName);
+        setType(newType);
+        setAge(newAge);
     }
     public String getName() {
         return name;
@@ -11,18 +23,35 @@ public class Pet {
     public void setName(String newName) {
         name = newName;
     }
-    // Returns the pet's information as a String.
-    public String toString() {
-        return "Pet information:\nName: " + getName();
+    public String getType() {
+        return type;
     }
-    public static void main(String[] args) {
-        // Create the first pet using the default constructor.
-        Pet p1 = new Pet();
-        System.out.println(p1.toString());
-        System.out.println();
-        // Create a second pet and change its name using the set method.
-        Pet p2 = new Pet();
-        p2.setName("Buster");
-        System.out.println(p2.toString());
+    public void setType(String newType) {
+        type = newType;
+    }
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int newAge) {
+        age = newAge;
+    }
+    // Returns the sound the animal makes.
+    public String speak() {
+        if (type.equalsIgnoreCase("dog")) {
+            return "Woof";
+        } else if (type.equalsIgnoreCase("cat")) {
+            return "Meow";
+        } else {
+            return "Yowl";
+        }
+    }
+    // Puts the pet's information into a string.
+    public String toString() {
+        String info = "Pet information:";
+        info += "\nType: " + getType();
+        info += "\nName: " + getName();
+        info += "\nSound: " + speak();
+        info += "\nAge:  " + getAge();
+        return info;
     }
 }
