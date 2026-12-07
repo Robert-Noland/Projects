@@ -1,14 +1,49 @@
+package Tests;
+import java.util.Scanner;
 public class Tests {
-    public static void main(String[] args) {
-        double testScore1 = 98.2;
-        double testScore2 = 84.9;
-        double testScore3 = 67.5;
-
-        double average = (testScore1 + testScore2 + testScore3) / 3;
-
-        System.out.println("Test score 1:  " + testScore1);
-        System.out.println("Test score 2: " + testScore2);
-        System.out.println("Test score 3: " + testScore3);
-        System.out.printf("The average of 3 test scores is: %.2f%n", average);
+    // Private data for the test scores.
+    private double ave;
+    private int count;
+    private int score;
+    public Tests() {
+        ave = 0.0;
+        count = 0;
+        score = 0;
+    }
+    public double getAve() {
+        return ave;
+    }
+    public int getCount() {
+        return count;
+    }
+    public int getScore() {
+        return score;
+    }
+    public void setScore(int newScore) {
+        score = newScore;
+    }
+    public void getAverage() {
+        Scanner scnr = new Scanner(System.in);
+        double sum = 0.0;
+        int numScores = 0;
+        // Read the first score before starting the loop.
+        System.out.println("Enter a test score (-1 to quit):");
+        setScore(scnr.nextInt());
+        // Keep adding scores until -1 is entered.
+        while (getScore() != -1) {
+            sum += getScore();
+            numScores++;
+            System.out.println("Enter a test score (-1 to quit):");
+            setScore(scnr.nextInt());
+        }
+        // Calculate the average and save the count.
+        count = numScores;
+        ave = sum / count;
+        scnr.close();
+    }
+    // Display the average to two decimal places.
+    public String toString() {
+        return "The average of the " + getCount() + " scores entered is "
+                + String.format("%.2f", getAve()) + ".";
     }
 }
