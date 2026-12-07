@@ -1,8 +1,9 @@
+import java.util.Scanner;
+
 public class Calc {
     // Private variables that store the two numbers.
     private double num1;
     private double num2;
-
     // Constructor sets both numbers to zero.
     public Calc() {
         num1 = 0.0;
@@ -21,6 +22,20 @@ public class Calc {
     }
     public double getNum2() {
         return num2;
+    }
+    // Keep asking until the user enters a valid number.
+    public double readNumber(Scanner scan) {
+        while (true) {
+            if (scan.hasNextDouble()) {
+                double number = scan.nextDouble();
+                if (Double.isFinite(number)) {
+                    return number;
+                }
+            } else {
+                scan.next();
+            }
+            System.out.println("Invalid input. Please enter a number:");
+        }
     }
     // Adds the two numbers.
     public double add() {
